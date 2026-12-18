@@ -1,0 +1,29 @@
+
+# Compiled Java files
+*.class
+bin/
+build/
+target/
+
+# Eclipse workspace files
+.metadata/
+.settings/org.eclipse.core.resources.prefs
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE temporary files
+*.swp
+*.swo

@@ -1,0 +1,318 @@
+/* =========================================================
+   COMBINED APPLICATION STYLESHEET
+   Base layout and components first; purple theme overrides last.
+========================================================= */
+
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+html, body {
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F8F5FF;
+    color: #302344;
+}
+
+/* =========================
+   BODY LAYOUT
+========================= */
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    width: 100%;
+    background-color: #4C1D95;
+    color: white;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #E9D5FF;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    flex: 1;
+}
+
+/* =========================
+   HOME PAGE HERO
+========================= */
+
+.hero {
+    flex: 1;
+    min-height: 60vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: #4C1D95;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    background-color: #7C3AED;
+    color: white;
+
+    padding: 12px 28px;
+    margin: 8px;
+
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #5B21B6;
+    color: white;
+}
+
+.btn.secondary {
+    background-color: #9333EA;
+}
+
+.btn.secondary:hover {
+    background-color: #7E22CE;
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.form-container {
+    width: 90%;
+    max-width: 450px;
+
+    margin: 50px auto;
+    padding: 30px;
+
+    background-color: white;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #4C1D95;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+
+.form-container label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid #D8B4FE;
+    border-radius: 5px;
+
+    font-size: 15px;
+}
+
+.form-container input:focus,
+.form-container textarea:focus,
+.form-container select:focus {
+    outline: none;
+    border-color: #7C3AED;
+}
+
+/* =========================
+   FORM BUTTON
+========================= */
+
+.form-container button {
+    width: 100%;
+    padding: 12px;
+
+    background-color: #7C3AED;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background-color: #5B21B6;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
+
+    background-color: #4C1D95;
+    color: white;
+
+    text-align: center;
+    padding: 18px 10px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .form-container {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+
+/* =========================================================
+   SHARED PURPLE THEME
+========================================================= */
+
+/* Purple theme shared by every JSP page. Loaded after Bootstrap and existing CSS. */
+:root{--purple-950:#2e1065;--purple-900:#4c1d95;--purple-800:#5b21b6;--purple-700:#6d28d9;--purple-600:#7c3aed;--purple-500:#8b5cf6;--purple-200:#ddd6fe;--purple-100:#ede9fe;--purple-50:#f8f5ff;--ink:#302344;--muted:#6b6178;--surface:#fff;}
+html,body{background:var(--purple-50);color:var(--ink);font-family:Arial,Helvetica,sans-serif;}
+header,nav.navbar, .navbar{background-color:var(--purple-900)!important;color:#fff;}
+header h1,header h2,header h3,.navbar-brand,.navbar .nav-link{color:#fff!important;}
+nav a{color:#fff;} nav a:hover,.navbar .nav-link:hover{color:var(--purple-200)!important;}
+main,.container,.container-fluid{color:var(--ink);}
+h1,h2,h3,h4,h5,h6,.card-title{color:var(--purple-800);}
+.card,.form-container,.modal-content,.dropdown-menu,.list-group-item,.table{background-color:var(--surface);border-color:var(--purple-200);color:var(--ink);}
+.card{box-shadow:0 4px 14px rgba(76,29,149,.08);}
+.btn-primary,.btn:not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-dark){background-color:var(--purple-600);border-color:var(--purple-600);color:#fff;}
+.btn-primary:hover,.btn:not(.btn-secondary):not(.btn-success):not(.btn-danger):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-dark):hover{background-color:var(--purple-800);border-color:var(--purple-800);color:#fff;}
+.btn-secondary{background-color:var(--purple-500);border-color:var(--purple-500);color:#fff;}
+.btn-secondary:hover{background-color:var(--purple-700);border-color:var(--purple-700);}
+.btn-success{background-color:#6d28d9;border-color:#6d28d9;}
+.btn-outline-primary{color:var(--purple-700);border-color:var(--purple-600);}
+.btn-outline-primary:hover{background-color:var(--purple-600);border-color:var(--purple-600);color:#fff;}
+a{color:var(--purple-700);}a:hover{color:var(--purple-950);}
+.form-control,.form-select,input,textarea,select{border-color:#c4b5fd;color:var(--ink);}
+.form-control:focus,.form-select:focus,input:focus,textarea:focus,select:focus{border-color:var(--purple-500);box-shadow:0 0 0 .2rem rgba(139,92,246,.18);}
+.table thead th,.table-dark th,.table-dark td{background-color:var(--purple-900)!important;color:#fff!important;border-color:var(--purple-800)!important;}
+.table-striped>tbody>tr:nth-of-type(odd)>*{--bs-table-accent-bg:var(--purple-50);color:var(--ink);}
+.badge.bg-primary,.bg-primary{background-color:var(--purple-600)!important;}
+.text-primary{color:var(--purple-700)!important;}
+.alert-primary{background-color:var(--purple-100);border-color:var(--purple-200);color:var(--purple-950);}
+footer{background-color:var(--purple-900)!important;color:#fff!important;}
+.progress-bar{background-color:var(--purple-600);}
+.page-link{color:var(--purple-700);} .page-item.active .page-link{background-color:var(--purple-700);border-color:var(--purple-700);}
+/* Keep the existing inline dashboard header purple as well. */
+[style*="#173b67"]{background-color:var(--purple-900)!important;}
