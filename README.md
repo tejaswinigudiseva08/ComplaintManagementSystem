@@ -1,109 +1,144 @@
 # Complaint Management System
 
-A Java-based web application for managing complaints submitted by users. The system supports separate USER, STAFF, and ADMIN roles, complaint handling, staff assignment, and complaint communication.
+A Java-based web application developed to manage complaints submitted by users. The system provides separate access for USER, STAFF, and ADMIN roles, allowing users to submit and track complaints, staff members to handle assigned complaints, and administrators to manage the complaint-handling process.
 
 ## Technology Stack
 
 - Java 21
-- Java Servlets 4.0.1 and JSP
+- Java Servlets 4.0.1
+- JSP (JavaServer Pages)
 - JSTL 1.2
 - JDBC
 - MySQL
 - Apache Tomcat 9
 - Eclipse IDE (Dynamic Web Project)
-
-Dependencies are included as JAR files under `src/main/webapp/WEB-INF/lib`; 
+ Required dependency JAR files are included in `src/main/webapp/WEB-INF/lib/`.
 
 ## Main Features
 
-### User
+### 1. User Module
+
 - Register and log in.
-- Submit complaints and view complaint information.
+- Submit new complaints.
+- View submitted complaints.
 - Track complaint status.
 - Communicate about complaints where messaging is available.
 - Submit feedback where supported.
 
-### Staff
+### 2. Staff Module
+
 - Log in using a staff account.
 - View complaints assigned to the staff member.
 - Update the status of assigned complaints.
 - Communicate with users about complaints where messaging is available.
 
-### Admin
+### 3. Admin Module
+
 - Log in using an administrator account.
-- View and manage complaints.
+- View and monitor complaints.
 - Assign complaints to staff members.
 - Manage complaint status.
+- Delete resolved complaints, where the delete functionality is configured.
 
-> Available screens and actions depend on the current implementation and database records.
+### Admin CRUD Operations
 
-## Requirements
+The administrator supports complaint-management CRUD operations:
 
-Install the following before running the application:
+| Operation | Description |
+|---|---|
+| Create | Assign complaints to staff members. |
+| Read | View and monitor submitted complaints. |
+| Update | Update complaint status and staff assignments. |
+| Delete | Delete resolved complaints only. |
 
-1. JDK 21.
-2. Apache Tomcat 9.
-3. MySQL Server and MySQL Workbench (or another MySQL client).
-4. Eclipse IDE for Enterprise Java and Web Developers (or Eclipse with Java and Web Tools Platform support).
+**Note:** This describes complaint-management CRUD, not complete CRUD operations for user and staff accounts. Available actions depend on the current implementation.
 
-## Libraries
+## Application Requirements
 
-The project already includes these dependency JAR files in `src/main/webapp/WEB-INF/lib/`:
+Install the following software before running the project:
+
+1. JDK 21
+2. Apache Tomcat 9
+3. MySQL Server
+4. MySQL Workbench or another MySQL client
+5. Eclipse IDE for Enterprise Java and Web Developers, or Eclipse with Java and Web Tools Platform support
+
+## Project Libraries
+
+The required dependency JAR files are included in:
+
+`src/main/webapp/WEB-INF/lib/`
+
+Included libraries:
 
 - `jstl-1.2.jar`
 - `mysql-connector-j-9.7.0.jar`
 
-The Servlet API is supplied by the configured Apache Tomcat 9 runtime in Eclipse. Do not copy a separate Servlet API JAR into `WEB-INF/lib`, as that can cause conflicts.
+The Servlet API is provided by the configured Apache Tomcat 9 runtime. A separate Servlet API JAR should not be added to `WEB-INF/lib`, as it may cause conflicts.
 
 ## Database Setup
 
-1. Start MySQL.
-2. Create or select the database:
+1. Start the MySQL server.
+2. Create the database:
 
    ```sql
    CREATE DATABASE complaint_management;
    USE complaint_management;
    ```
 
-3. Create the application's base tables using the database schema supplied with your project or the schema already used in your environment.
+3. Create the application's base tables using the database schema supplied separately or the schema already used in your environment.
 
-   **Important:** This project archive does not include a complete initial database schema. The application expects its existing tables (including `users` and `complaints`) to be present. The migration below does not create the entire database.
+   **Important:** This project archive does not include a complete initial database schema. The application expects its existing tables, including `users` and `complaints`, to be present.
 
-4. Run the staff-assignment migration after the base schema exists:
+4. Run the staff-assignment migration after creating the base tables:
 
    ```sql
    SOURCE path/to/database/migrations/001_create_complaint_assignments.sql;
    ```
 
-   Alternatively, open `database/migrations/001_create_complaint_assignments.sql` in MySQL Workbench and execute it against `complaint_management`.
+   Alternatively, open `database/migrations/001_create_complaint_assignments.sql` in MySQL Workbench and execute it against the `complaint_management` database.
 
-## Database Connection
+**Note:** The migration creates the complaint-to-staff assignment table only. It does not create the complete application database.
 
-The application reads its database connection settings from environment variables:
+## Database Connection Configuration
 
-- `CMS_DB_URL` — optional; defaults to `jdbc:mysql://localhost:3306/complaint_management`
-- `CMS_DB_USER` — optional; defaults to `root`
-- `CMS_DB_PASSWORD` — required
+The application reads database connection details through environment variables:
 
-You can alternatively provide JVM system properties:
+| Variable | Description |
+|---|---|
+| `CMS_DB_URL` | Database connection URL |
+| `CMS_DB_USER` | MySQL username |
+| `CMS_DB_PASSWORD` | MySQL password |
+
+Default database URL:
+
+```text
+jdbc:mysql://localhost:3306/complaint_management
+```
+
+The application also supports JVM system properties:
 
 - `cms.db.url`
 - `cms.db.user`
 - `cms.db.password`
 
-Set the password in your local run configuration or environment. Do not commit database credentials to source control or place them in this README.
+Configure the database password locally in your environment or Tomcat launch configuration. Never upload database credentials to GitHub.
 
-## Admin and Staff Accounts
+## Admin and Staff Account Setup
 
-The application uses both the account's stored database role and the email suffix for privileged logins:
+The application uses both the stored database role and email suffix for privileged logins.
 
-- Admin: email must end in `@admin.com`, and the database role must be `ADMIN`.
-- Staff: email must end in `@staff.com`, and the database role must be `STAFF`.
-- Regular user: use an ordinary email address and the database role `USER`.
+- **Admin:** Email must end with `@admin.com`, and the database role must be `ADMIN`.
+- **Staff:** Email must end with `@staff.com`, and the database role must be `STAFF`.
+- **Regular User:** Uses an ordinary email address and the database role `USER`.
 
 Public registration must not be used to create ADMIN or STAFF accounts.
 
-To provision an initial admin or staff account, use the project's `com.cms.util.AccountProvisioner` utility from Eclipse as a Java Application after configuring the database and compiling the project.
+To create an initial admin or staff account, use the utility:
+
+`com.cms.util.AccountProvisioner`
+
+Run it from Eclipse as a Java Application after configuring the database.
 
 Example program arguments:
 
@@ -112,21 +147,34 @@ ADMIN "Administrator Name" name@admin.com
 STAFF "Staff Member Name" name@staff.com
 ```
 
-The utility prompts for a password and stores it using the application's password-hashing format. Do not expose this utility as a public web endpoint. If an account already exists, use that account rather than attempting to register the same email again.
+The utility prompts for a password and stores it using the application's password-hashing format.
+
+Do not expose this utility as a public web endpoint.
 
 ## Import and Run in Eclipse (Without Maven)
 
-1. Extract `Complaint_Management_System_Non_Maven.zip`.
-2. Open Eclipse and choose **File → Import → General → Existing Projects into Workspace**.
-3. Browse to the extracted `COMPLAINT_MANAGEMENT_SYSTEM` folder.
-4. Select the project and click **Finish**.
-5. Confirm that the project uses **JDK 21**: right-click project → **Properties → Java Build Path → Libraries**.
-6. Confirm the project has the **Dynamic Web Module 4.0** facet: right-click project → **Properties → Project Facets**. The project is configured for Java 21 and Tomcat 9.
-7. In **Properties → Targeted Runtimes**, select your configured **Apache Tomcat 9** runtime. If it is not listed, add it through **Window → Show View → Servers → New → Server**.
-8. Check that `jstl-1.2.jar` and `mysql-connector-j-9.7.0.jar` are present under `src/main/webapp/WEB-INF/lib`.
-9. Configure `CMS_DB_URL`, `CMS_DB_USER`, and `CMS_DB_PASSWORD` in the Tomcat server launch environment, or provide the corresponding JVM system properties.
-10. In the **Servers** view, right-click Tomcat → **Add and Remove**, add this project, and start the server.
-11. Open:
+1. Extract `Complaint_Management_System`.
+2. Open Eclipse.
+3. Select **File → Import → General → Existing Projects into Workspace**.
+4. Browse to the extracted `COMPLAINT_MANAGEMENT_SYSTEM` folder.
+5. Select the project and click **Finish**.
+6. Verify the JDK configuration:
+   - Right-click the project.
+   - Select **Properties → Java Build Path → Libraries**.
+   - Confirm JDK 21 is configured.
+7. Verify the project facets:
+   - Open **Properties → Project Facets**.
+   - Confirm Dynamic Web Module 4.0.
+8. Configure Apache Tomcat 9:
+   - Open **Properties → Targeted Runtimes**.
+   - Select Apache Tomcat 9.
+   - If unavailable, add it through the Servers view.
+9. Verify that the required JAR files are present under `src/main/webapp/WEB-INF/lib`.
+10. Configure `CMS_DB_URL`, `CMS_DB_USER`, and `CMS_DB_PASSWORD` in the Tomcat server launch environment, or provide the corresponding JVM system properties.
+11. Open the **Servers** view.
+12. Right-click Tomcat and select **Add and Remove**.
+13. Add the project and start the server.
+14. Open the application in your browser:
 
    ```text
    http://localhost:8080/COMPLAINT_MANAGEMENT_SYSTEM/
@@ -134,45 +182,57 @@ The utility prompts for a password and stores it using the application's passwor
 
 If you change the project's context root in Eclipse, use the updated context root in the URL.
 
+## Project Structure
 
+```text
 COMPLAINT_MANAGEMENT_SYSTEM/
+│
 ├── .settings/
+│   └── Eclipse project settings
+│
 ├── .gitignore
 ├── .project
 ├── .classpath
 ├── README.md
+│
 ├── database/
 │   └── migrations/
 │       └── 001_create_complaint_assignments.sql
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/cms/
-│       │       ├── bootstrap/
-│       │       ├── controller/
-│       │       ├── dao/
-│       │       ├── exceptions/
-│       │       ├── filter/
-│       │       ├── model/
-│       │       ├── service/
-│       │       └── util/
-│       └── webapp/
-│           ├── WEB-INF/
-│           │   ├── lib/
-│           │   ├── views/
-│           │   └── web.xml
-│           ├── css/
-│           └── JSP pages
-
+│
+└── src/
+    └── main/
+        │
+        ├── java/
+        │   └── com/
+        │       └── cms/
+        │           ├── bootstrap/
+        │           ├── controller/
+        │           ├── dao/
+        │           ├── exceptions/
+        │           ├── filter/
+        │           ├── model/
+        │           ├── service/
+        │           └── util/
+        │
+        └── webapp/
+            ├── WEB-INF/
+            │   ├── lib/
+            │   ├── views/
+            │   └── web.xml
+            │
+            ├── css/
+            └── JSP pages
+```
 
 ## Important Notes
 
-- The included SQL migration creates the complaint-to-staff assignment table only; it does not create the complete application schema.
-- Configure the database password locally. Do not publish credentials.
-- The email suffix is not a replacement for role-based authorization; both the stored role and email suffix are checked for privileged accounts.
-- The project includes CSRF checks for selected privileged state-changing actions. Other legacy POST actions should be reviewed before production deployment.
-- The project includes file-content validation utilities, but the current archive does not include a complete attachment-upload workflow that invokes those checks.
-- Test the application with your actual database and Tomcat configuration before demonstration or deployment.
+- The required dependency JAR files are included in the project.
+- The SQL migration creates only the complaint-assignment table, not the complete application schema.
+- Database credentials must be configured locally and must not be committed to source control.
+- Privileged account access checks both the stored database role and the email suffix.
+- CSRF checks are implemented for selected privileged state-changing actions. Other legacy POST actions should be reviewed before production deployment.
+- File-content validation utilities are included, but the current archive does not contain a complete attachment-upload workflow that invokes those checks.
+- Test the application with your actual MySQL database and Tomcat configuration before demonstration or deployment.
 
 ## Project Credits
 
@@ -180,3 +240,4 @@ COMPLAINT_MANAGEMENT_SYSTEM/
 **Training Institute:** Codegnan  
 **Program:** Java Full Stack Trainee  
 **Project Guide:** Sathya Sir
+
