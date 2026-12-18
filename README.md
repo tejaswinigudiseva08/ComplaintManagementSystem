@@ -12,7 +12,7 @@ A Java-based web application for managing complaints submitted by users. The sys
 - Apache Tomcat 9
 - Eclipse IDE (Dynamic Web Project)
 
-This is a **non-Maven Eclipse web project**. Dependencies are included as JAR files under `src/main/webapp/WEB-INF/lib`; there is no `pom.xml`.
+Dependencies are included as JAR files under `src/main/webapp/WEB-INF/lib`; 
 
 ## Main Features
 
@@ -134,11 +134,13 @@ The utility prompts for a password and stores it using the application's passwor
 
 If you change the project's context root in Eclipse, use the updated context root in the URL.
 
-## Project Structure
 
-```text
 COMPLAINT_MANAGEMENT_SYSTEM/
 ├── .settings/
+├── .gitignore
+├── .project
+├── .classpath
+├── README.md
 ├── database/
 │   └── migrations/
 │       └── 001_create_complaint_assignments.sql
@@ -161,13 +163,10 @@ COMPLAINT_MANAGEMENT_SYSTEM/
 │           │   └── web.xml
 │           ├── css/
 │           └── JSP pages
-├── .project
-└── .classpath
-```
+
 
 ## Important Notes
 
-- This is an Eclipse Dynamic Web Project and does not use Maven or `pom.xml`.
 - The included SQL migration creates the complaint-to-staff assignment table only; it does not create the complete application schema.
 - Configure the database password locally. Do not publish credentials.
 - The email suffix is not a replacement for role-based authorization; both the stored role and email suffix are checked for privileged accounts.
@@ -175,6 +174,9 @@ COMPLAINT_MANAGEMENT_SYSTEM/
 - The project includes file-content validation utilities, but the current archive does not include a complete attachment-upload workflow that invokes those checks.
 - Test the application with your actual database and Tomcat configuration before demonstration or deployment.
 
-## License
+## Project Credits
 
-Add the license and attribution details required by your institution or project owner, if applicable.
+**Presented by:** G. Tejaswini  
+**Training Institute:** Codegnan  
+**Program:** Java Full Stack Trainee  
+**Project Guide:** Sathya Sir
