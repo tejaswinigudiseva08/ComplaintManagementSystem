@@ -226,7 +226,7 @@ COMPLAINT_MANAGEMENT_SYSTEM/
 ## Output Screenshots
 
 ### Home Page
-![Home Page](https\://drive.google.com/file/d/13BFXVWYAXqOUpHM-HRGKagN9sSO6vbbw/view?usp=sharing)
+![Home Page](https://drive.google.com/uc?export=view&id=13BFXVWYAXqOUpHM-HRGKagN9sSO6vbbw)
 
 ### Login Page
 ![Login Page](https://drive.google.com/uc?export=view&id=1Nojsu05j2F4IfznhtKOL_uoukBFIpyEq)
