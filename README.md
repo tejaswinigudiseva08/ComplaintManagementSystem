@@ -223,6 +223,18 @@ COMPLAINT_MANAGEMENT_SYSTEM/
             ├── css/
             └── JSP pages
 ```
+## Output Screenshots
+### Home Page
+![Home Page](https://drive.google.com/file/d/13BFXVWYAXqOUpHM-HRGKagN9sSO6vbbw/view?usp=sharing)
+
+### Login Page
+![Login Page](https://drive.google.com/file/d/1Nojsu05j2F4IfznhtKOL_uoukBFIpyEq/view?usp=sharing)
+
+### Admin Dashboard
+![Admin Dashboard](https://drive.google.com/file/d/1Bkd5j8KppCyNB-6pdL8bOwGej9kwvBDr/view?usp=sharing)
+
+### Staff Dashboard
+![Staff Dashboard](https://drive.google.com/file/d/13BFXVWYAXqOUpHM-HRGKagN9sSO6vbbw/view?usp=sharing)
 
 ## Important Notes
 
