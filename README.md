@@ -226,16 +226,13 @@ COMPLAINT_MANAGEMENT_SYSTEM/
 ## Output Screenshots
 
 ### Home Page
-![Home Page](./screenshots/home.png)
+![Home Page](https://drive.google.com/uc?export=view&id=13BFXVWYAXqOUpHM-HRGKagN9sSO6vbbw)
 
 ### Login Page
-![Login Page](./screenshots/login.png)
+![Login Page](https://drive.google.com/uc?export=view&id=1Nojsu05j2F4IfznhtKOL_uoukBFIpyEq)
 
 ### Admin Dashboard
-![Admin Dashboard](./screenshots/admin-dashboard.png)
-
-### Staff Dashboard
-![Staff Dashboard](./screenshots/staff-dashboard.png)
+![Admin Dashboard](https://drive.google.com/uc?export=view&id=1Bkd5j8KppCyNB-6pdL8bOwGej9kwvBDr)
 
 ## Important Notes
 
